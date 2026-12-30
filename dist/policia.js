@@ -12,7 +12,7 @@ import {tr} from './idioma.js'
 
 const UMBRAL=[0,1,110,240,400,600]          // calor mínimo para 1..5 estrellas
 // Un único cargo por impacto. La gravedad prima sobre el número de balas.
-const DELITO={disparo:35,peaton:115,herida:20,bajaPeaton:240,robo:80,policia:245,bajaPolicia:400}
+const DELITO={disparo:35,peaton:115,herida:20,bajaPeaton:240,robo:80,comparendos:35,policia:245,bajaPolicia:400}
 const MUDA={mover(){},parar(){}}
 const ARMAS_NIVEL=[null,['beretta92'],['beretta92','glock17'],['glock17','mp5'],['mp5','galil'],['galil','galil']]
 
@@ -53,6 +53,8 @@ export function policia({T,scene,p,altura,say,hud,salud,enemigos,ruidos,alCaptur
   if(tipo==='bajaPolicia'){refuerzo=true;espera=Math.min(espera,3)}
   const antes=estrellas
   calor=Math.min(900,calor+(DELITO[tipo]||40))
+  // Los comparendos acumulados valen una estrella más, sin importar cuántas haya.
+  if(tipo==='comparendos')calor=Math.max(calor,UMBRAL[Math.min(5,antes+1)])
   estrellas=UMBRAL.reduce((n,u,i)=>calor>=u&&i?i:n,0)
   if(estrellas>antes){
    const vehiculo=p.seat?.ride?(p.seat.tipo==='bike'?'una bicicleta':'una moto'):p.seat?.tm||p.seat?.bus?'un bus':'un carro'

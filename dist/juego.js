@@ -599,10 +599,11 @@ const gente=personajes({T,scene,p,altura})
 const coches=bebes()
 const ambulantes=vendedores({T,scene,altura})
 // Quien espera el bus y el malabarista del semáforo no hacen falta para entrar: se traen con la ciudad ya abierta.
-let paraderos=null,malabares=null
+let paraderos=null,malabares=null,camaras=null
 addEventListener('juego-listo',()=>{
  import('./esperaSitp.js').then(m=>{paraderos=m.esperaSitp({altura})}).catch(e=>console.warn('Sin gente en los paraderos.',e))
  import('./malabarista.js').then(m=>{malabares=m.malabarista({altura,compilar:g=>renderer.compileAsync(g,camera,scene),contexto:()=>puedeSonar()?ac:null})}).catch(e=>console.warn('Sin malabarista.',e))
+ import('./fotomultas.js').then(m=>{camaras=m.fotomultas({altura,say,ley,enSala:()=>red.activo,hud:$('#hud')})}).catch(e=>console.warn('Sin cámaras de fotomultas.',e))
 },{once:true})
 const usada=calleViva({altura})
 const jauria=perros()
@@ -1382,6 +1383,7 @@ function tick(now){
   usada.actualizar(p,entorno,now)
   jauria.actualizar(dt,p)
   malabares?.actualizar(dt,p,now)
+  camaras?.actualizar(dt,p)
   // También mientras carga: al entrar, la calle ya está cerrada y no hay tirones por armar a la gente.
   ciclo.actualizar(dt,p,!!p.seat?.avion)
   deporte.actualizar(dt,p,entorno)
